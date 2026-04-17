@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1 class="title">ポモドーロタイマー</h1>
+
+            <p class="status" id="status">作業中</p>
+
+            <div class="timer-wrapper">
+                <svg class="timer-svg" viewBox="0 0 200 200">
+                    <circle class="timer-bg" cx="100" cy="100" r="88"></circle>
+                    <circle class="timer-progress" id="progress" cx="100" cy="100" r="88"></circle>
+                </svg>
+                <div class="timer-display" id="timerDisplay">25:00</div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-primary" id="startBtn">開始</button>
+                <button class="btn btn-outline" id="resetBtn">リセット</button>
+            </div>
+
+            <div class="stats">
+                <h2 class="stats-title">今日の進捗</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="sessionCount">0</span>
+                        <span class="stat-label">完了</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalTime">0分</span>
+                        <span class="stat-label">集中時間</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+</body>
+</html>
